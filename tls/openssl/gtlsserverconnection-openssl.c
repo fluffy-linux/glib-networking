@@ -53,7 +53,6 @@ struct _GTlsServerConnectionOpenssl
   GTlsConnectionOpenssl parent_instance;
 
   GTlsAuthenticationMode authentication_mode;
-  SSL_SESSION *session;
   SSL *ssl;
   SSL_CTX *ssl_ctx;
 };
@@ -85,7 +84,6 @@ g_tls_server_connection_openssl_finalize (GObject *object)
 
   SSL_free (openssl->ssl);
   SSL_CTX_free (openssl->ssl_ctx);
-  SSL_SESSION_free (openssl->session);
 
   G_OBJECT_CLASS (g_tls_server_connection_openssl_parent_class)->finalize (object);
 }
@@ -604,16 +602,6 @@ g_tls_server_connection_openssl_initable_init (GInitable       *initable,
 
   ERR_clear_error ();
 
-  server->session = SSL_SESSION_new ();
-  if (!server->session)
-    {
-      ERR_error_string_n (ERR_get_error (), error_buffer, sizeof (error_buffer));
-      g_set_error (error, G_TLS_ERROR, G_TLS_ERROR_MISC,
-                   _("Could not create TLS session: %s"),
-                   error_buffer);
-      return FALSE;
-    }
-
   server->ssl_ctx = SSL_CTX_new (g_tls_connection_base_is_dtls (G_TLS_CONNECTION_BASE (server))
                                  ? DTLS_server_method ()
                                  : TLS_server_method ());
@@ -653,8 +641,6 @@ g_tls_server_connection_openssl_initable_init (GInitable       *initable,
                    error_buffer);
       return FALSE;
     }
-
-  SSL_CTX_add_session (server->ssl_ctx, server->session);
 
   set_signature_algorithm_list (server);
   set_curve_list (server);
