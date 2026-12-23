@@ -1025,6 +1025,18 @@ g_tls_connection_openssl_write_message (GTlsConnectionBase  *tls,
                                          timeout, nwrote, cancellable, error);
 }
 
+static int
+perform_shutdown (SSL      *ssl,
+                  gpointer  user_data)
+{
+  int ret = SSL_shutdown (ssl);
+
+  /* Zero is not an error: our close_notify was sent, but the peer's has not
+   * been received yet.
+   */
+  return ret == 0 ? 1 : ret;
+}
+
 static GTlsConnectionBaseStatus
 g_tls_connection_openssl_close (GTlsConnectionBase  *tls,
                                 gint64               timeout,
@@ -1046,7 +1058,7 @@ g_tls_connection_openssl_close (GTlsConnectionBase  *tls,
 
   return perform_openssl_io (G_TLS_CONNECTION_OPENSSL (tls),
                              G_IO_IN | G_IO_OUT,
-                             (GTlsOpensslIOFunc) SSL_shutdown,
+                             perform_shutdown,
                              NULL, timeout, cancellable, NULL, error,
                              N_("Error performing TLS close"));
 }

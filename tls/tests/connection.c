@@ -3249,6 +3249,51 @@ handshake_completed (GObject      *object,
 }
 
 static void
+test_client_auth_request_none_close (TestConnection *test,
+                                     gconstpointer   data)
+{
+  GSocketClient *client;
+  GSocketConnection *connection;
+  GError *error = NULL;
+  gboolean handshake_complete = FALSE;
+  gboolean ret;
+
+  /* Request, but don't provide, a client certificate */
+  start_async_server_service (test, G_TLS_AUTHENTICATION_REQUESTED, HANDSHAKE_ONLY);
+
+  client = g_socket_client_new ();
+  connection = g_socket_client_connect (client, G_SOCKET_CONNECTABLE (test->address),
+                                        NULL, &error);
+  g_assert_no_error (error);
+  g_object_unref (client);
+
+  test->client_connection = g_tls_client_connection_new (G_IO_STREAM (connection), test->identity, &error);
+  g_assert_no_error (error);
+  g_object_unref (connection);
+
+  /* No validation at all in this test */
+  g_tls_client_connection_set_validation_flags (G_TLS_CLIENT_CONNECTION (test->client_connection),
+                                                0);
+
+  g_tls_connection_handshake_async (G_TLS_CONNECTION (test->client_connection),
+                                    G_PRIORITY_DEFAULT, NULL,
+                                    handshake_completed, &handshake_complete);
+
+  while (!handshake_complete || !test->server_ever_handshaked)
+    g_main_context_iteration (test->context, TRUE);
+
+  /* The server accepted the connection, so closing it must not fail, even
+   * though the client has not read any data.
+   */
+  ret = g_io_stream_close (test->client_connection, NULL, &error);
+  g_assert_no_error (error);
+  g_assert_true (ret);
+
+  close_server_connection (test);
+  wait_until_server_finished (test);
+}
+
+static void
 test_output_stream_close (TestConnection *test,
                           gconstpointer   data)
 {
@@ -4147,6 +4192,8 @@ main (int   argc,
               setup_connection, test_client_auth_request_fail, teardown_connection);
   g_test_add ("/tls/" BACKEND "/connection/client-auth-request-none", TestConnection, NULL,
               setup_connection, test_client_auth_request_none, teardown_connection);
+  g_test_add ("/tls/" BACKEND "/connection/client-auth-request-none-close", TestConnection, NULL,
+              setup_connection, test_client_auth_request_none_close, teardown_connection);
 #if HAVE_GNUTLS_PKCS11
   g_test_add ("/tls/" BACKEND "/connection/client-auth-pkcs11", TestConnection, NULL,
               setup_connection, test_client_auth_pkcs11_connection, teardown_connection);
