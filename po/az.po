@@ -1,0 +1,337 @@
+# Azerbaijani translation for glib-networking.
+# Copyright (C) 2026 glib-networking's COPYRIGHT HOLDER
+# This file is distributed under the same license as the glib-networking package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: glib-networking glib-2-80\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/glib-networking/issues\n"
+"POT-Creation-Date: 2026-03-12 17:47+0000\n"
+"PO-Revision-Date: 2026-12-26 05:20+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: proxy/libproxy/glibproxyresolver.c:165
+msgid "Proxy resolver internal error."
+msgstr "Proksi müəyyənedicisinin daxili xətası."
+
+#: tls/base/gtlsconnection-base.c:616 tls/base/gtlsinputstream.c:78 tls/base/gtlsinputstream.c:141 tls/base/gtlsoutputstream.c:78 tls/base/gtlsoutputstream.c:143
+msgid "Connection is closed"
+msgstr "Bağlantı bağlıdır"
+
+#. Cannot perform a blocking operation during a handshake on the
+#. * same thread that triggered the handshake. The only way this can
+#. * occur is if the application is doing something weird in its
+#. * accept-certificate callback. Allowing a blocking op would stall
+#. * the handshake (forever, if there's no timeout). Even a close
+#. * op would deadlock here.
+#: tls/base/gtlsconnection-base.c:690
+msgid "Cannot perform blocking operation during TLS handshake"
+msgstr "TLS əl sıxması zamanı bloklayıcı əməliyyat yerinə yetirmək mümkün deyil"
+
+#: tls/base/gtlsconnection-base.c:755 tls/base/gtlsconnection-base.c:1303 tls/openssl/gtlsconnection-openssl.c:373
+msgid "Socket I/O timed out"
+msgstr "Soket giriş/çıxışının vaxtı bitdi"
+
+#: tls/base/gtlsconnection-base.c:929
+msgid "Server required TLS certificate"
+msgstr "Server TLS sertifikatı tələb etdi"
+
+#: tls/base/gtlsconnection-base.c:1519
+#, c-format
+msgid "Handshake is not finished, no channel binding information yet"
+msgstr "Əl sıxma tamamlanmayıb, kanal bağlaması haqqında hələ məlumat yoxdur"
+
+#: tls/base/gtlsconnection-base.c:1598
+msgid "Peer does not support safe renegotiation"
+msgstr "Qarşı tərəf təhlükəsiz yenidən razılaşmanı dəstəkləmir"
+
+#: tls/base/gtlsconnection-base.c:1746 tls/gnutls/gtlsconnection-gnutls.c:490 tls/openssl/gtlsconnection-openssl.c:209 tls/openssl/gtlsconnection-openssl.c:852
+msgid "Unacceptable TLS certificate"
+msgstr "Qəbuledilməz TLS sertifikatı"
+
+#: tls/base/gtlsconnection-base.c:2218
+#, c-format
+msgid "Receive flags are not supported"
+msgstr "Qəbul bayraqları dəstəklənmir"
+
+#: tls/base/gtlsconnection-base.c:2365
+#, c-format
+msgid "Send flags are not supported"
+msgstr "Göndərmə bayraqları dəstəklənmir"
+
+#: tls/gnutls/gtlscertificate-gnutls.c:297 tls/openssl/gtlscertificate-openssl.c:318
+#, c-format
+msgid "Failed to import PKCS #12: %s"
+msgstr "PKCS #12 idxal etmək mümkün olmadı: %s"
+
+#: tls/gnutls/gtlscertificate-gnutls.c:520 tls/openssl/gtlscertificate-openssl.c:537
+#, c-format
+msgid "Could not parse DER certificate: %s"
+msgstr "DER sertifikatını təhlil etmək mümkün olmadı: %s"
+
+#: tls/gnutls/gtlscertificate-gnutls.c:541 tls/openssl/gtlscertificate-openssl.c:561
+#, c-format
+msgid "Could not parse PEM certificate: %s"
+msgstr "PEM sertifikatını təhlil etmək mümkün olmadı: %s"
+
+#: tls/gnutls/gtlscertificate-gnutls.c:564 tls/openssl/gtlscertificate-openssl.c:585
+#, c-format
+msgid "Could not parse DER private key: %s"
+msgstr "DER gizli açarını təhlil etmək mümkün olmadı: %s"
+
+#: tls/gnutls/gtlscertificate-gnutls.c:587 tls/openssl/gtlscertificate-openssl.c:609
+#, c-format
+msgid "Could not parse PEM private key: %s"
+msgstr "PEM gizli açarını təhlil etmək mümkün olmadı: %s"
+
+#: tls/gnutls/gtlscertificate-gnutls.c:613
+#, c-format
+msgid "Could not import PKCS #11 certificate URI: %s"
+msgstr "PKCS #11 sertifikat URI-sini idxal etmək mümkün olmadı: %s"
+
+#: tls/gnutls/gtlscertificate-gnutls.c:657 tls/openssl/gtlscertificate-openssl.c:647
+msgid "No certificate data provided"
+msgstr "Sertifikat verilənləri təqdim edilməyib"
+
+#: tls/gnutls/gtlscertificate-gnutls.c:981 tls/gnutls/gtlsconnection-gnutls.c:1057
+#, c-format
+msgid "Cannot verify peer identity of unexpected type %s"
+msgstr "Gözlənilməz %s növlü qarşı tərəf kimliyini yoxlamaq mümkün deyil"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:213 tls/gnutls/gtlsconnection-gnutls.c:223
+msgid "Could not create TLS connection:"
+msgstr "TLS bağlantısı yaratmaq mümkün olmadı:"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:243 tls/openssl/gtlsclientconnection-openssl.c:562 tls/openssl/gtlsserverconnection-openssl.c:455
+#, c-format
+msgid "Could not create TLS connection: %s"
+msgstr "TLS bağlantısı yaratmaq mümkün olmadı: %s"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:434 tls/gnutls/gtlsconnection-gnutls.c:445 tls/gnutls/gtlsconnection-gnutls.c:459 tls/openssl/gtlsconnection-openssl.c:176
+#, c-format
+msgid "Peer failed to perform TLS handshake: %s"
+msgstr "Qarşı tərəf TLS əl sıxmasını yerinə yetirə bilmədi: %s"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:467 tls/openssl/gtlsconnection-openssl.c:246
+msgid "TLS connection closed unexpectedly"
+msgstr "TLS bağlantısı gözlənilmədən bağlandı"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:482 tls/openssl/gtlsconnection-openssl.c:201
+msgid "TLS connection peer did not send a certificate"
+msgstr "TLS bağlantısının qarşı tərəfi sertifikat göndərmədi"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:498
+#, c-format
+msgid "Peer sent fatal TLS alert: %s"
+msgstr "Qarşı tərəf kritik TLS xəbərdarlığı göndərdi: %s"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:508
+msgid "Protocol version downgrade attack detected"
+msgstr "Protokol versiyasının aşağı salınması hücumu aşkarlandı"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:517
+#, c-format
+msgid "Message is too large for DTLS connection; maximum is %u byte"
+msgid_plural "Message is too large for DTLS connection; maximum is %u bytes"
+msgstr[0] "Mesaj DTLS bağlantısı üçün çox böyükdür; maksimum %u baytdır"
+msgstr[1] "Mesaj DTLS bağlantısı üçün çox böyükdür; maksimum %u baytdır"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:526
+msgid "The operation timed out"
+msgstr "Əməliyyatın vaxtı bitdi"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:878
+#, c-format
+msgid "Error performing TLS handshake: %s"
+msgstr "TLS əlaqəsi qurularkən xəta: %s"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:981 tls/openssl/gtlsconnection-openssl.c:630
+msgid "Error performing TLS handshake"
+msgstr "TLS əl sıxması yerinə yetirilərkən xəta baş verdi"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:1156
+#, c-format
+msgid "Empty channel binding data indicates a bug in the TLS library implementation"
+msgstr "Boş kanal bağlama verilənləri TLS kitabxanasının reallaşdırılmasında xəta olduğunu göstərir"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:1174
+#, c-format
+msgid "Channel binding type is not implemented in the TLS library"
+msgstr "Kanal bağlama növü TLS kitabxanasında reallaşdırılmayıb"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:1178
+#, c-format
+msgid "Channel binding data is not yet available"
+msgstr "Kanal bağlama verilənləri hələ əlçatan deyil"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:1230 tls/openssl/gtlsconnection-openssl.c:827
+#, c-format
+msgid "Requested channel binding type is not implemented"
+msgstr "Tələb olunan kanal bağlama növü reallaşdırılmayıb"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:1251 tls/gnutls/gtlsconnection-gnutls.c:1311 tls/openssl/gtlsconnection-openssl.c:845 tls/openssl/gtlsconnection-openssl.c:941
+msgid "Error reading data from TLS socket"
+msgstr "TLS soketindən verilənlər oxunarkən xəta baş verdi"
+
+#. flags
+#: tls/gnutls/gtlsconnection-gnutls.c:1333 tls/gnutls/gtlsconnection-gnutls.c:1396 tls/openssl/gtlsconnection-openssl.c:1020
+msgid "Error writing data to TLS socket"
+msgstr "TLS soketinə verilənlər yazılarkən xəta baş verdi"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:1366
+#, c-format
+msgid "Message of size %lu byte is too large for DTLS connection"
+msgid_plural "Message of size %lu bytes is too large for DTLS connection"
+msgstr[0] "%lu bayt ölçülü mesaj DTLS bağlantısı üçün çox böyükdür"
+msgstr[1] "%lu bayt ölçülü mesaj DTLS bağlantısı üçün çox böyükdür"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:1368
+#, c-format
+msgid "(maximum is %u byte)"
+msgid_plural "(maximum is %u bytes)"
+msgstr[0] "(maksimum %u baytdır)"
+msgstr[1] "(maksimum %u baytdır)"
+
+#: tls/gnutls/gtlsconnection-gnutls.c:1415
+#, c-format
+msgid "Error performing TLS close: %s"
+msgstr "TLS bağlanarkən xəta baş verdi: %s"
+
+#: tls/gnutls/gtlsdatabase-gnutls.c:92
+#, c-format
+msgid "Failed to allocate credentials: %s"
+msgstr "Giriş məlumatları üçün yaddaş ayırmaq mümkün olmadı: %s"
+
+#: tls/gnutls/gtlsdatabase-gnutls.c:594
+msgid "Failed to load system trust store: GnuTLS was not configured with a system trust"
+msgstr "Sistemin etibar anbarını yükləmək mümkün olmadı: GnuTLS sistem etibarı ilə konfiqurasiya edilməyib"
+
+#: tls/gnutls/gtlsdatabase-gnutls.c:599 tls/openssl/gtlsdatabase-openssl.c:381
+#, c-format
+msgid "Failed to load system trust store: %s"
+msgstr "Sistemin etibar anbarını yükləmək mümkün olmadı: %s"
+
+#: tls/gnutls/gtlsdatabase-gnutls.c:605
+#, c-format
+msgid "System trust contains zero trusted certificates; please investigate your GnuTLS configuration"
+msgstr "Sistem etibarında heç bir etibarlı sertifikat yoxdur; GnuTLS konfiqurasiyanızı yoxlayın"
+
+#: tls/gnutls/gtlsdatabase-gnutls.c:621
+#, c-format
+msgid "Failed to initialize trust list: %s"
+msgstr "Etibar siyahısını işə hazırlamaq mümkün olmadı: %s"
+
+#: tls/gnutls/gtlsfiledatabase-gnutls.c:153 tls/openssl/gtlsfiledatabase-openssl.c:456
+#, c-format
+msgid "Failed to populate trust list from %s: %s"
+msgstr "Etibar siyahısını %s mənbəyindən doldurmaq mümkün olmadı: %s"
+
+#: tls/gnutls/gtlsserverconnection-gnutls.c:120 tls/openssl/gtlsserverconnection-openssl.c:172
+msgid "Certificate has no private key"
+msgstr "Sertifikatın gizli açarı yoxdur"
+
+#: tls/openssl/gtlsclientconnection-openssl.c:390 tls/openssl/gtlsserverconnection-openssl.c:299
+#, c-format
+msgid "Could not set TLS cipher list: %s"
+msgstr "TLS şifr siyahısını təyin etmək mümkün olmadı: %s"
+
+#: tls/openssl/gtlsclientconnection-openssl.c:418 tls/openssl/gtlsserverconnection-openssl.c:327
+#, c-format
+msgid "Could not set MAX protocol to %d: %s"
+msgstr "MAX protokolunu %d olaraq təyin etmək mümkün olmadı: %s"
+
+#: tls/openssl/gtlsclientconnection-openssl.c:507 tls/openssl/gtlsserverconnection-openssl.c:390
+#, c-format
+msgid "Could not create TLS context: %s"
+msgstr "TLS konteksti yaratmaq mümkün olmadı: %s"
+
+#: tls/openssl/gtlsconnection-openssl.c:217
+msgid "Unacceptable TLS certificate authority"
+msgstr "Qəbuledilməz TLS sertifikat mərkəzi"
+
+#: tls/openssl/gtlsconnection-openssl.c:225
+msgid "Digest too big for RSA key"
+msgstr "Heş dəyəri RSA açarı üçün çox böyükdür"
+
+#: tls/openssl/gtlsconnection-openssl.c:234
+msgid "Secure renegotiation is disabled"
+msgstr "Təhlükəsiz yenidən razılaşma deaktivdir"
+
+#: tls/openssl/gtlsconnection-openssl.c:268
+#, c-format
+msgid "%s: The connection is broken"
+msgstr "%s: Bağlantı pozulub"
+
+#: tls/openssl/gtlsconnection-openssl.c:676
+msgid "The request is invalid."
+msgstr "Sorğu etibarsızdır."
+
+#: tls/openssl/gtlsconnection-openssl.c:699
+msgid "Channel binding data tls-unique is not available"
+msgstr "tls-unique kanal bağlama verilənləri əlçatan deyil"
+
+#: tls/openssl/gtlsconnection-openssl.c:722
+msgid "X.509 Certificate is not available on the connection"
+msgstr "Bağlantıda X.509 sertifikatı əlçatan deyil"
+
+#: tls/openssl/gtlsconnection-openssl.c:731
+msgid "Unable to obtain certificate signature algorithm"
+msgstr "Sertifikatın imza alqoritmini əldə etmək mümkün deyil"
+
+#: tls/openssl/gtlsconnection-openssl.c:751
+msgid "Current X.509 certificate uses unknown or unsupported signature algorithm"
+msgstr "Cari X.509 sertifikatı naməlum və ya dəstəklənməyən imza alqoritmindən istifadə edir"
+
+#: tls/openssl/gtlsconnection-openssl.c:769
+msgid "Failed to generate X.509 certificate digest"
+msgstr "X.509 sertifikatının heş dəyərini yaratmaq mümkün olmadı"
+
+#: tls/openssl/gtlsconnection-openssl.c:800
+msgid "TLS Connection does not support TLS-Exporter feature"
+msgstr "TLS bağlantısı TLS-Exporter imkanını dəstəkləmir"
+
+#: tls/openssl/gtlsconnection-openssl.c:803
+msgid "Unexpected error while exporting keying data"
+msgstr "Açar verilənləri ixrac edilərkən gözlənilməz xəta baş verdi"
+
+#: tls/openssl/gtlsconnection-openssl.c:1081
+msgid "Error performing TLS close"
+msgstr "TLS bağlanarkən xəta baş verdi"
+
+#: tls/openssl/gtlsdatabase-openssl.c:174
+msgid "Could not get trust settings for certificate"
+msgstr "Sertifikat üçün etibar tənzimləmələrini almaq mümkün olmadı"
+
+#: tls/openssl/gtlsdatabase-openssl.c:261
+msgid "Could not retrieve certificates"
+msgstr "Sertifikatları almaq mümkün olmadı"
+
+#: tls/openssl/gtlsdatabase-openssl.c:358
+msgid "Could not get root certificate store"
+msgstr "Kök sertifikat anbarını almaq mümkün olmadı"
+
+#: tls/openssl/gtlsdatabase-openssl.c:365
+msgid "Could not get CA certificate store"
+msgstr "CA sertifikat anbarını almaq mümkün olmadı"
+
+#: tls/openssl/gtlsdatabase-openssl.c:430
+msgid "Could not create CA store"
+msgstr "CA anbarını yaratmaq mümkün olmadı"
+
+#: tls/openssl/gtlsserverconnection-openssl.c:184
+#, c-format
+msgid "There is a problem with the certificate: %s"
+msgstr "Sertifikatla bağlı problem var: %s"
+
+#: tls/openssl/gtlsserverconnection-openssl.c:193
+#, c-format
+msgid "There is a problem with the certificate private key: %s"
+msgstr "Sertifikatın gizli açarı ilə bağlı problem var: %s"
